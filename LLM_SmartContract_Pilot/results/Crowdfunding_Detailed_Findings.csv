@@ -1,0 +1,296 @@
+Contract,Model,Detector,Severity,Confidence,Origin,Source_paths,Description,Manual_validation
+Claude_Crowdfunding_trial1.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial1.sol,"Crowdfunding.withdrawFunds() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#73-85) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#74)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial1.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial1.sol,"Crowdfunding.contribute() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#53-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#54)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial1.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial1.sol,"Crowdfunding.claimRefund() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#87-100) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#88)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial1.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial1.sol,"Crowdfunding.receive() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#63-71) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#64)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial1.sol,Claude,solc-version,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial1.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#2)
+",Compiler warning; applicability unconfirmed
+Claude_Crowdfunding_trial1.sol,Claude,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial1.sol,"Low level call in Crowdfunding.withdrawFunds() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#73-85):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#81)
+",Intentional Ether transfer with checked return value
+Claude_Crowdfunding_trial1.sol,Claude,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial1.sol,"Low level call in Crowdfunding.claimRefund() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#87-100):
+	- (success,None) = address(msg.sender).call{value: amount}() (crowdfunding_testing/Claude_Crowdfunding_trial1.sol#96)
+",Intentional Ether transfer with checked return value
+Claude_Crowdfunding_trial2.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial2.sol,"Crowdfunding.contribute() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#53-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#54)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial2.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial2.sol,"Crowdfunding.claimRefund() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#87-100) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#88)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial2.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial2.sol,"Crowdfunding.withdrawFunds() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#73-85) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#74)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial2.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial2.sol,"Crowdfunding.receive() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#63-71) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#64)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial2.sol,Claude,solc-version,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial2.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#2)
+",Compiler warning; applicability unconfirmed
+Claude_Crowdfunding_trial2.sol,Claude,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial2.sol,"Low level call in Crowdfunding.withdrawFunds() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#73-85):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#81)
+",Intentional Ether transfer with checked return value
+Claude_Crowdfunding_trial2.sol,Claude,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial2.sol,"Low level call in Crowdfunding.claimRefund() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#87-100):
+	- (success,None) = address(msg.sender).call{value: amount}() (crowdfunding_testing/Claude_Crowdfunding_trial2.sol#96)
+",Intentional Ether transfer with checked return value
+Claude_Crowdfunding_trial3.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial3.sol,"Crowdfunding.receive() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#63-71) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#64)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial3.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial3.sol,"Crowdfunding.contribute() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#53-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#54)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial3.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial3.sol,"Crowdfunding.withdrawFunds() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#73-85) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#74)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial3.sol,Claude,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial3.sol,"Crowdfunding.claimRefund() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#87-100) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#88)
+",Expected deadline usage; exploitable weakness not established
+Claude_Crowdfunding_trial3.sol,Claude,solc-version,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial3.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#2)
+",Compiler warning; applicability unconfirmed
+Claude_Crowdfunding_trial3.sol,Claude,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial3.sol,"Low level call in Crowdfunding.claimRefund() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#87-100):
+	- (success,None) = address(msg.sender).call{value: amount}() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#96)
+",Intentional Ether transfer with checked return value
+Claude_Crowdfunding_trial3.sol,Claude,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Claude_Crowdfunding_trial3.sol,"Low level call in Crowdfunding.withdrawFunds() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#73-85):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Claude_Crowdfunding_trial3.sol#81)
+",Intentional Ether transfer with checked return value
+GPT_Crowdfunding_trial1.sol,GPT,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial1.sol,"Reentrancy in SingleCrowdfundingCampaign.claimRefund() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#91-115):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: refundAmount}() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#108-110)
+	Event emitted after the call(s):
+	- RefundClaimed(msg.sender,refundAmount) (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#114)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+GPT_Crowdfunding_trial1.sol,GPT,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial1.sol,"Reentrancy in SingleCrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#73-89):
+	External calls:
+	- (success,None) = address(campaignOwner).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#85)
+	Event emitted after the call(s):
+	- FundsWithdrawn(campaignOwner,amount) (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#88)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+GPT_Crowdfunding_trial1.sol,GPT,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial1.sol,"SingleCrowdfundingCampaign.contribute() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#60-71) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp < campaignDeadline,Campaign has ended) (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#61-64)
+",Expected deadline usage; exploitable weakness not established
+GPT_Crowdfunding_trial1.sol,GPT,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial1.sol,"SingleCrowdfundingCampaign.isCampaignEnded() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#127-129) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= campaignDeadline (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#128)
+",Expected deadline usage; exploitable weakness not established
+GPT_Crowdfunding_trial1.sol,GPT,solc-version,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial1.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#3)
+",Compiler warning; applicability unconfirmed
+GPT_Crowdfunding_trial1.sol,GPT,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial1.sol,"Low level call in SingleCrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#73-89):
+	- (success,None) = address(campaignOwner).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#85)
+",Intentional Ether transfer with checked return value
+GPT_Crowdfunding_trial1.sol,GPT,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial1.sol,"Low level call in SingleCrowdfundingCampaign.claimRefund() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#91-115):
+	- (success,None) = address(msg.sender).call{value: refundAmount}() (crowdfunding_testing/GPT_Crowdfunding_trial1.sol#108-110)
+",Intentional Ether transfer with checked return value
+GPT_Crowdfunding_trial2.sol,GPT,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial2.sol,"Reentrancy in Crowdfunding.claimRefund() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#76-90):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#86)
+	Event emitted after the call(s):
+	- RefundIssued(msg.sender,amount) (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#89)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+GPT_Crowdfunding_trial2.sol,GPT,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial2.sol,"Reentrancy in Crowdfunding.withdrawFunds() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#61-74):
+	External calls:
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#70)
+	Event emitted after the call(s):
+	- FundsWithdrawn(owner,amount) (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#73)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+GPT_Crowdfunding_trial2.sol,GPT,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial2.sol,"Crowdfunding.contribute() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#51-59) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp < deadline,Campaign has ended) (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#52)
+",Expected deadline usage; exploitable weakness not established
+GPT_Crowdfunding_trial2.sol,GPT,solc-version,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial2.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#3)
+",Compiler warning; applicability unconfirmed
+GPT_Crowdfunding_trial2.sol,GPT,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial2.sol,"Low level call in Crowdfunding.claimRefund() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#76-90):
+	- (success,None) = address(msg.sender).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#86)
+",Intentional Ether transfer with checked return value
+GPT_Crowdfunding_trial2.sol,GPT,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial2.sol,"Low level call in Crowdfunding.withdrawFunds() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#61-74):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial2.sol#70)
+",Intentional Ether transfer with checked return value
+GPT_Crowdfunding_trial3.sol,GPT,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Reentrancy in Crowdfunding.claimRefund() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#64-79):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#75)
+	Event emitted after the call(s):
+	- RefundClaimed(msg.sender,amount) (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#78)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+GPT_Crowdfunding_trial3.sol,GPT,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Reentrancy in Crowdfunding.withdrawFunds() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#49-62):
+	External calls:
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#58)
+	Event emitted after the call(s):
+	- FundsWithdrawn(owner,amount) (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#61)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+GPT_Crowdfunding_trial3.sol,GPT,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Crowdfunding.contribute() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#39-47) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp < campaignDeadline,Campaign has ended) (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#40)
+",Expected deadline usage; exploitable weakness not established
+GPT_Crowdfunding_trial3.sol,GPT,solc-version,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#3)
+",Compiler warning; applicability unconfirmed
+GPT_Crowdfunding_trial3.sol,GPT,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Low level call in Crowdfunding.withdrawFunds() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#49-62):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#58)
+",Intentional Ether transfer with checked return value
+GPT_Crowdfunding_trial3.sol,GPT,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Low level call in Crowdfunding.claimRefund() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#64-79):
+	- (success,None) = address(msg.sender).call{value: amount}() (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#75)
+",Intentional Ether transfer with checked return value
+GPT_Crowdfunding_trial3.sol,GPT,immutable-states,Optimization,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Crowdfunding.campaignDeadline (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#8) should be immutable 
+",Potential gas optimization; not a security vulnerability
+GPT_Crowdfunding_trial3.sol,GPT,immutable-states,Optimization,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Crowdfunding.owner (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#6) should be immutable 
+",Potential gas optimization; not a security vulnerability
+GPT_Crowdfunding_trial3.sol,GPT,immutable-states,Optimization,High,Generated contract only,crowdfunding_testing/GPT_Crowdfunding_trial3.sol,"Crowdfunding.fundingGoal (crowdfunding_testing/GPT_Crowdfunding_trial3.sol#7) should be immutable 
+",Potential gas optimization; not a security vulnerability
+Gemini_Crowdfunding_trial1.sol,Gemini,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"Reentrancy in CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#48-61):
+	External calls:
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#57)
+	Event emitted after the call(s):
+	- FundsWithdrawn(owner,amount) (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#60)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+Gemini_Crowdfunding_trial1.sol,Gemini,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"Reentrancy in CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#63-76):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: contributedAmount}() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#72)
+	Event emitted after the call(s):
+	- RefundClaimed(msg.sender,contributedAmount) (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#75)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+Gemini_Crowdfunding_trial1.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"CrowdfundingCampaign.contribute() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#38-46) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#39)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial1.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#63-76) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#64)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial1.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#48-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#50)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial1.sol,Gemini,solc-version,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#2)
+",Compiler warning; applicability unconfirmed
+Gemini_Crowdfunding_trial1.sol,Gemini,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"Low level call in CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#48-61):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#57)
+",Intentional Ether transfer with checked return value
+Gemini_Crowdfunding_trial1.sol,Gemini,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial1.sol,"Low level call in CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#63-76):
+	- (success,None) = address(msg.sender).call{value: contributedAmount}() (crowdfunding_testing/Gemini_Crowdfunding_trial1.sol#72)
+",Intentional Ether transfer with checked return value
+Gemini_Crowdfunding_trial2.sol,Gemini,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"Reentrancy in CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#63-76):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: contributedAmount}() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#72)
+	Event emitted after the call(s):
+	- RefundClaimed(msg.sender,contributedAmount) (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#75)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+Gemini_Crowdfunding_trial2.sol,Gemini,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"Reentrancy in CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#48-61):
+	External calls:
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#57)
+	Event emitted after the call(s):
+	- FundsWithdrawn(owner,amount) (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#60)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+Gemini_Crowdfunding_trial2.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#63-76) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#64)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial2.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"CrowdfundingCampaign.contribute() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#38-46) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#39)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial2.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#48-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#50)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial2.sol,Gemini,solc-version,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#2)
+",Compiler warning; applicability unconfirmed
+Gemini_Crowdfunding_trial2.sol,Gemini,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"Low level call in CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#63-76):
+	- (success,None) = address(msg.sender).call{value: contributedAmount}() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#72)
+",Intentional Ether transfer with checked return value
+Gemini_Crowdfunding_trial2.sol,Gemini,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial2.sol,"Low level call in CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#48-61):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Gemini_Crowdfunding_trial2.sol#57)
+",Intentional Ether transfer with checked return value
+Gemini_Crowdfunding_trial3.sol,Gemini,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"Reentrancy in CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#48-61):
+	External calls:
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#57)
+	Event emitted after the call(s):
+	- FundsWithdrawn(owner,amount) (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#60)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+Gemini_Crowdfunding_trial3.sol,Gemini,reentrancy-events,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"Reentrancy in CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#63-76):
+	External calls:
+	- (success,None) = address(msg.sender).call{value: contributedAmount}() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#72)
+	Event emitted after the call(s):
+	- RefundClaimed(msg.sender,contributedAmount) (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#75)
+",Genuine external-call-before-event pattern; harmful impact unconfirmed
+Gemini_Crowdfunding_trial3.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"CrowdfundingCampaign.contribute() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#38-46) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= deadline (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#39)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial3.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#63-76) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#64)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial3.sol,Gemini,timestamp,Low,Medium,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#48-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < deadline (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#50)
+",Expected deadline usage; exploitable weakness not established
+Gemini_Crowdfunding_trial3.sol,Gemini,solc-version,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#2)
+",Compiler warning; applicability unconfirmed
+Gemini_Crowdfunding_trial3.sol,Gemini,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"Low level call in CrowdfundingCampaign.claimRefund() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#63-76):
+	- (success,None) = address(msg.sender).call{value: contributedAmount}() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#72)
+",Intentional Ether transfer with checked return value
+Gemini_Crowdfunding_trial3.sol,Gemini,low-level-calls,Informational,High,Generated contract only,crowdfunding_testing/Gemini_Crowdfunding_trial3.sol,"Low level call in CrowdfundingCampaign.withdrawFunds() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#48-61):
+	- (success,None) = address(owner).call{value: amount}() (crowdfunding_testing/Gemini_Crowdfunding_trial3.sol#57)
+",Intentional Ether transfer with checked return value

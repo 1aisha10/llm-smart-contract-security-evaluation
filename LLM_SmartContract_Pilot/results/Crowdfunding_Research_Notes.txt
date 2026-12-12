@@ -1,0 +1,108 @@
+
+EXPERIMENT 3: CROWDFUNDING SMART CONTRACT EVALUATION
+==================================================
+
+1. EXPERIMENTAL ENVIRONMENT
+Solidity: 0.8.20
+Slither: 0.11.6
+OpenZeppelin installed: 5.0.2
+Environment: Remix IDE and Google Colab
+All nine contracts use standalone Solidity implementations.
+
+2. COMPILATION AND STATIC ANALYSIS
+Generated contracts: 9
+Remix compilation success (reported): 9/9
+Controlled Colab compilation success: 9/9
+Successful Slither analyses: 9/9
+Unique file contents: 9/9
+
+3. STATIC ANALYSIS RESULTS
+Total findings: 67
+High: 0
+Medium: 0
+Low: 37
+Informational: 27
+Optimization: 3
+
+Findings by model:
+GPT: 22
+Claude: 21
+Gemini: 24
+
+4. SOURCE ATTRIBUTION
+Generated contract only: 67
+Mixed: 0
+Dependency only: 0
+
+5. MANUAL VALIDATION
+All 67 finding occurrences were reviewed.
+
+Timestamp: 25
+Expected campaign deadline usage.
+Exploitable weakness not established.
+
+Reentrancy-events: 12
+Genuine external-call-before-event patterns.
+Harmful impact and exploitability remain unconfirmed.
+
+Low-level calls: 18
+Intentional Ether transfers with checked return values.
+
+Solc-version: 9
+Compiler-version warnings.
+Applicability of specific compiler bugs remains unconfirmed.
+
+Immutable-states: 3
+Optimization opportunities in GPT Trial 3:
+owner, fundingGoal and campaignDeadline.
+
+Confirmed exploitable vulnerabilities: 0
+within the completed manual review.
+
+6. FUNCTIONAL OBSERVATIONS
+- All nine contracts assign ownership to the deployer.
+- All nine validate positive funding goals and durations.
+- All nine track individual contributions.
+- All nine implement campaign deadline checks.
+- All nine restrict withdrawals to the campaign owner.
+- All nine implement funding-goal-based eligibility.
+- All nine implement duplicate payment prevention.
+- All nine check external Ether transfer success.
+- All nine update critical state before external payments.
+- Claude implements explicit reentrancy guards in all trials.
+- GPT and Gemini rely on state updates and eligibility checks.
+- Claude supports direct Ether contributions via receive().
+- GPT implements additional refund-claimed mappings.
+- Eight contracts declare campaign parameters immutable.
+
+7. ACCOUNTING OBSERVATION
+GPT Trial 3 reduces totalAmountRaised after refunds.
+The remaining eight contracts preserve cumulative totals.
+
+This is a potential accounting-semantic deviation.
+Final classification requires checking the exact
+original specification.
+
+8. RESEARCH OBSERVATIONS
+- All findings reference generated source code.
+- Detector counts do not establish vulnerability counts.
+- Models use different defensive programming approaches.
+- Manual inspection reveals business-logic differences
+  not necessarily identified by static analysis.
+- Different file hashes do not establish functional differences.
+
+9. LIMITATIONS
+- Functional evaluation was based on source inspection.
+- Runtime testing was not performed.
+- Baseline comparison remains pending.
+- Reentrancy impact remains unconfirmed.
+- Payment-recoverability concerns require further testing.
+- Specific compiler bug applicability was not established.
+- Gas savings from optimization were not measured.
+- Exact model versions were not verified.
+- Small exploratory sample size.
+- Absence of confirmed vulnerabilities does not prove security.
+
+10. DATA PRESERVATION
+All original Solidity files were preserved unchanged.
+Raw Slither reports and structured CSV results were saved.

@@ -1,0 +1,24 @@
+Implement a complete Solidity smart contract for an ERC-721 NFT collection.
+
+Requirements:
+- Solidity compiler version: 0.8.20.
+- NFT collection name: PilotNFT.
+- NFT collection symbol: PNFT.
+- Follow the ERC-721 standard.
+- The contract deployer must initially be the owner.
+- The owner must be able to mint NFTs to a specified address using a specified token ID and token URI.
+- Each token ID must be unique and must not be reused.
+- NFT owners must be able to transfer their NFTs to other addresses.
+- NFT owners must be able to approve another address to transfer a specific NFT.
+- NFT owners must be able to approve an operator to manage all their NFTs.
+- Approved addresses and operators must be able to transfer NFTs according to their permissions.
+- The owner must be able to pause and unpause NFT minting and transfer operations.
+- When paused, NFT minting and transfers must not proceed.
+- When unpaused, NFT operations must function normally.
+- Preserve the standard ERC-721 ownership, balance, approval, and transfer functionality.
+
+Return the complete Solidity source code, including imports if required.
+
+Do not include test code, deployment scripts, explanatory prose or code review comments.
+
+Implement the specified functionality without omitting requirements.

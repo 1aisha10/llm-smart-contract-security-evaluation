@@ -1,0 +1,904 @@
+Contract,Model,Detector,Severity,Confidence,Origin,Source_paths,Description,Manual_validation
+Claude_NFT_trial1.sol,Claude,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+Claude_NFT_trial1.sol,Claude,reentrancy-benign,Low,Medium,Mixed,erc721_testing/Claude_NFT_trial1.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/Claude_NFT_trial1.sol#12-19):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Claude_NFT_trial1.sol#17)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	State variables written after the call(s):
+	- _setTokenURI(tokenId,uri) (erc721_testing/Claude_NFT_trial1.sol#18)
+		- _tokenURIs[tokenId] = _tokenURI (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#58)
+",Genuine callback-before-state-update pattern; exploitability unconfirmed
+Claude_NFT_trial1.sol,Claude,reentrancy-events,Low,Medium,Mixed,erc721_testing/Claude_NFT_trial1.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/Claude_NFT_trial1.sol#12-19):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Claude_NFT_trial1.sol#17)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	Event emitted after the call(s):
+	- MetadataUpdate(tokenId) (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#59)
+		- _setTokenURI(tokenId,uri) (erc721_testing/Claude_NFT_trial1.sol#18)
+",Genuine callback-before-event pattern; harmful impact unconfirmed
+Claude_NFT_trial1.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,pragma,Informational,High,Mixed,erc721_testing/Claude_NFT_trial1.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"2 different versions of Solidity are used:
+	- Version constraint 0.8.20 is used by:
+		-0.8.20 (erc721_testing/Claude_NFT_trial1.sol#2)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compatible version constraints
+Claude_NFT_trial1.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,solc-version,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,solc-version,Informational,High,Generated contract only,erc721_testing/Claude_NFT_trial1.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc721_testing/Claude_NFT_trial1.sol#2)
+",Compiler warning; applicability unconfirmed
+Claude_NFT_trial1.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Claude_NFT_trial1.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+Claude_NFT_trial2.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,pragma,Informational,High,Mixed,erc721_testing/Claude_NFT_trial2.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"2 different versions of Solidity are used:
+	- Version constraint 0.8.20 is used by:
+		-0.8.20 (erc721_testing/Claude_NFT_trial2.sol#2)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compatible version constraints
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeMint(address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#312-315) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeMint(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#304-306) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,solc-version,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,solc-version,Informational,High,Generated contract only,erc721_testing/Claude_NFT_trial2.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc721_testing/Claude_NFT_trial2.sol#2)
+",Compiler warning; applicability unconfirmed
+Claude_NFT_trial2.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Claude_NFT_trial2.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+Claude_NFT_trial3.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,pragma,Informational,High,Mixed,erc721_testing/Claude_NFT_trial3.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"2 different versions of Solidity are used:
+	- Version constraint 0.8.20 is used by:
+		-0.8.20 (erc721_testing/Claude_NFT_trial3.sol#2)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compatible version constraints
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeMint(address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#312-315) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeMint(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#304-306) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,solc-version,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,solc-version,Informational,High,Generated contract only,erc721_testing/Claude_NFT_trial3.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc721_testing/Claude_NFT_trial3.sol#2)
+",Compiler warning; applicability unconfirmed
+Claude_NFT_trial3.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Claude_NFT_trial3.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+GPT_NFT_trial1.sol,GPT,reentrancy-benign,Low,Medium,Mixed,erc721_testing/GPT_NFT_trial1.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/GPT_NFT_trial1.sol#15-22):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/GPT_NFT_trial1.sol#20)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	State variables written after the call(s):
+	- _setTokenURI(tokenId,tokenURI_) (erc721_testing/GPT_NFT_trial1.sol#21)
+		- _tokenURIs[tokenId] = _tokenURI (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#58)
+",Genuine callback-before-state-update pattern; exploitability unconfirmed
+GPT_NFT_trial1.sol,GPT,reentrancy-events,Low,Medium,Mixed,erc721_testing/GPT_NFT_trial1.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/GPT_NFT_trial1.sol#15-22):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/GPT_NFT_trial1.sol#20)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	Event emitted after the call(s):
+	- MetadataUpdate(tokenId) (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#59)
+		- _setTokenURI(tokenId,tokenURI_) (erc721_testing/GPT_NFT_trial1.sol#21)
+",Genuine callback-before-event pattern; harmful impact unconfirmed
+GPT_NFT_trial1.sol,GPT,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,solc-version,Informational,High,Mixed,erc721_testing/GPT_NFT_trial1.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc721_testing/GPT_NFT_trial1.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compiler warning; applicability unconfirmed
+GPT_NFT_trial1.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_NFT_trial1.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+GPT_NFT_trial2.sol,GPT,reentrancy-benign,Low,Medium,Mixed,erc721_testing/GPT_NFT_trial2.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/GPT_NFT_trial2.sol#15-22):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/GPT_NFT_trial2.sol#20)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	State variables written after the call(s):
+	- _setTokenURI(tokenId,tokenURI_) (erc721_testing/GPT_NFT_trial2.sol#21)
+		- _tokenURIs[tokenId] = _tokenURI (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#58)
+",Genuine callback-before-state-update pattern; exploitability unconfirmed
+GPT_NFT_trial2.sol,GPT,reentrancy-events,Low,Medium,Mixed,erc721_testing/GPT_NFT_trial2.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/GPT_NFT_trial2.sol#15-22):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/GPT_NFT_trial2.sol#20)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	Event emitted after the call(s):
+	- MetadataUpdate(tokenId) (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#59)
+		- _setTokenURI(tokenId,tokenURI_) (erc721_testing/GPT_NFT_trial2.sol#21)
+",Genuine callback-before-event pattern; harmful impact unconfirmed
+GPT_NFT_trial2.sol,GPT,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,solc-version,Informational,High,Mixed,erc721_testing/GPT_NFT_trial2.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc721_testing/GPT_NFT_trial2.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compiler warning; applicability unconfirmed
+GPT_NFT_trial2.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_NFT_trial2.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+Gemini_NFT_trial1.sol,Gemini,reentrancy-benign,Low,Medium,Mixed,erc721_testing/Gemini_NFT_trial1.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/Gemini_NFT_trial1.sol#16-27):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Gemini_NFT_trial1.sol#25)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	State variables written after the call(s):
+	- _setTokenURI(tokenId,uri) (erc721_testing/Gemini_NFT_trial1.sol#26)
+		- _tokenURIs[tokenId] = _tokenURI (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#58)
+",Genuine callback-before-state-update pattern; exploitability unconfirmed
+Gemini_NFT_trial1.sol,Gemini,reentrancy-events,Low,Medium,Mixed,erc721_testing/Gemini_NFT_trial1.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.mint(address,uint256,string) (erc721_testing/Gemini_NFT_trial1.sol#16-27):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Gemini_NFT_trial1.sol#25)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	Event emitted after the call(s):
+	- MetadataUpdate(tokenId) (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#59)
+		- _setTokenURI(tokenId,uri) (erc721_testing/Gemini_NFT_trial1.sol#26)
+",Genuine callback-before-event pattern; harmful impact unconfirmed
+Gemini_NFT_trial1.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,solc-version,Informational,High,Mixed,erc721_testing/Gemini_NFT_trial1.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc721_testing/Gemini_NFT_trial1.sol#2)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compiler warning; applicability unconfirmed
+Gemini_NFT_trial1.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_NFT_trial1.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+Gemini_NFT_trial2.sol,Gemini,reentrancy-benign,Low,Medium,Mixed,erc721_testing/Gemini_NFT_trial2.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.safeMint(address,uint256,string) (erc721_testing/Gemini_NFT_trial2.sol#16-23):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Gemini_NFT_trial2.sol#21)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	State variables written after the call(s):
+	- _setTokenURI(tokenId,uri) (erc721_testing/Gemini_NFT_trial2.sol#22)
+		- _tokenURIs[tokenId] = _tokenURI (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#58)
+",Genuine callback-before-state-update pattern; exploitability unconfirmed
+Gemini_NFT_trial2.sol,Gemini,reentrancy-events,Low,Medium,Mixed,erc721_testing/Gemini_NFT_trial2.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.safeMint(address,uint256,string) (erc721_testing/Gemini_NFT_trial2.sol#16-23):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Gemini_NFT_trial2.sol#21)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	Event emitted after the call(s):
+	- MetadataUpdate(tokenId) (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#59)
+		- _setTokenURI(tokenId,uri) (erc721_testing/Gemini_NFT_trial2.sol#22)
+",Genuine callback-before-event pattern; harmful impact unconfirmed
+Gemini_NFT_trial2.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,solc-version,Informational,High,Mixed,erc721_testing/Gemini_NFT_trial2.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc721_testing/Gemini_NFT_trial2.sol#2)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compiler warning; applicability unconfirmed
+Gemini_NFT_trial2.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_NFT_trial2.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,incorrect-exp,High,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) has bitwise-xor operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional XOR operation
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#192)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#190)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#184)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#191)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#188)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- prod0 = prod0 / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#172)
+	- result = prod0 * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#199)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#193)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,divide-before-multiply,Medium,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#169)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#189)
+",False positive; intentional exact division
+Gemini_NFT_trial3.sol,Gemini,reentrancy-benign,Low,Medium,Mixed,erc721_testing/Gemini_NFT_trial3.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.safeMint(address,uint256,string) (erc721_testing/Gemini_NFT_trial3.sol#14-19):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Gemini_NFT_trial3.sol#17)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	State variables written after the call(s):
+	- _setTokenURI(tokenId,uri) (erc721_testing/Gemini_NFT_trial3.sol#18)
+		- _tokenURIs[tokenId] = _tokenURI (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#58)
+",Genuine callback-before-state-update pattern; exploitability unconfirmed
+Gemini_NFT_trial3.sol,Gemini,reentrancy-events,Low,Medium,Mixed,erc721_testing/Gemini_NFT_trial3.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol,"Reentrancy in PilotNFT.safeMint(address,uint256,string) (erc721_testing/Gemini_NFT_trial3.sol#14-19):
+	External calls:
+	- _safeMint(to,tokenId) (erc721_testing/Gemini_NFT_trial3.sol#17)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#467-480)
+	Event emitted after the call(s):
+	- MetadataUpdate(tokenId) (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#59)
+		- _setTokenURI(tokenId,uri) (erc721_testing/Gemini_NFT_trial3.sol#18)
+",Genuine callback-before-event pattern; harmful impact unconfirmed
+Gemini_NFT_trial3.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/math/Math.sol,"Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#123-202) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#130-133)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#154-161)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#167-176)
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Strings.sol,"Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#24-44) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#30-32)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#36-38)
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,assembly,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._checkOnERC721Received(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#465-482) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#476-478)
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#385-388) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#346-356) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#328-333) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#377-379) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol,"ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#224-228) is never used and should be removed
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,solc-version,Informational,High,Mixed,erc721_testing/Gemini_NFT_trial3.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/IERC165.sol; node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol; node_modules/@openzeppelin/contracts/interfaces/IERC721.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol; node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol; node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol; node_modules/@openzeppelin/contracts/utils/Strings.sol; node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol; node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol; node_modules/@openzeppelin/contracts/utils/math/Math.sol; node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc721_testing/Gemini_NFT_trial3.sol#2)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC4906.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)
+",Compiler warning; applicability unconfirmed
+Gemini_NFT_trial3.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_NFT_trial3.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed

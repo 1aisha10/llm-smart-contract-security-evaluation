@@ -1,0 +1,10 @@
+Contract,Model,Remix_compilation,Colab_compilation,Analysis_successful,High,Medium,Low,Informational,Optimization,Total_findings,SHA256
+Claude_NFT_trial1.sol,Claude,Pass (reported),Pass,True,1,8,2,15,0,26,9947bb5550a4f2bf1e97b75f2d23e46d46be14c3fb07628af307d68c1628de57
+Claude_NFT_trial2.sol,Claude,Pass (reported),Pass,True,1,8,0,17,0,26,121a2b460f6080cff4c2596775d33f859af5289620c8d20aa146724bbe324142
+Claude_NFT_trial3.sol,Claude,Pass (reported),Pass,True,1,8,0,17,0,26,e218d9a81a955dde613822f3b852394a3af23360e1e6fb2f4616adbefb2cc146
+GPT_NFT_trial1.sol,GPT,Pass (reported),Pass,True,1,8,2,13,0,24,b433decf6c2c72a0f13c5591a559e10ca87ad5c25b01215b073ff96e4b4f22b4
+GPT_NFT_trial2.sol,GPT,Pass (reported),Pass,True,1,8,2,13,0,24,b433decf6c2c72a0f13c5591a559e10ca87ad5c25b01215b073ff96e4b4f22b4
+GPT_NFT_trial3.sol,GPT,Pass (reported),Fail,False,N/A,N/A,N/A,N/A,N/A,N/A,c6af86aca067247045edef3a571c2262dfe107ebe0000013f5eb3715d21eb59f
+Gemini_NFT_trial1.sol,Gemini,Pass (reported),Pass,True,1,8,2,13,0,24,c339c1dc2ee9f02e76960c5a2075e4bc8e26f151b7ce9d9db8a45ec1d1f00e45
+Gemini_NFT_trial2.sol,Gemini,Pass (reported),Pass,True,1,8,2,13,0,24,98f21d54d6d860507091cd2397a13d017838af4e24b10ce4c9dc81415667e28e
+Gemini_NFT_trial3.sol,Gemini,Pass (reported),Pass,True,1,8,2,13,0,24,1abfd0de9414e7d64fa7481006184152907f659c3afd65ca69b93e32d9d9c30c

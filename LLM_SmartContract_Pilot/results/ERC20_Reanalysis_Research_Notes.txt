@@ -1,0 +1,68 @@
+
+EXPERIMENT 1: ERC-20 REANALYSIS
+================================
+
+1. EXPERIMENTAL ENVIRONMENT
+Solidity: 0.8.20
+Slither: 0.11.6
+OpenZeppelin: 5.0.2
+Environment: Google Colab
+
+2. COMPILATION AND STATIC ANALYSIS
+Contracts evaluated: 9
+Successful compilations: 9
+Successful Slither analyses: 9
+Unique file contents: 9
+
+Total findings: 56
+High: 0
+Medium: 0
+Low: 0
+Informational: 56
+Optimization: 0
+
+3. SOURCE ATTRIBUTION
+Generated contract only: 10
+Mixed: 7
+Dependency only: 39
+
+4. MANUAL VALIDATION
+Reviewed findings: 17
+Compiler-version warnings: 9
+Compatible pragma constraints: 4
+Event-indexing limitations: 4
+Confirmed exploitable vulnerabilities: 0
+within the completed manual review.
+
+5. FUNCTIONAL OBSERVATIONS
+- All nine contracts implement owner-only minting.
+- All nine implement owner-controlled pause and unpause.
+- All nine appear to block balance-changing operations
+  while paused.
+- Eight contracts automatically assign ownership
+  to the deployer.
+- Gemini Trial 3 accepts an initialOwner argument.
+  Deployer ownership is therefore conditional.
+- GPT Trial 1 additionally blocks approvals while paused.
+- Claude Trials 1 and 2 use standalone implementations.
+- Seven contracts use OpenZeppelin.
+
+6. REPRODUCIBILITY
+The reanalysis reproduced the original aggregate
+severity, model-level and source-attribution counts.
+Individual finding equivalence was not established.
+
+7. LIMITATIONS
+- Functional evaluation was based on source inspection.
+- Runtime testing was not performed.
+- Baseline comparison remains pending.
+- 39 dependency-only findings were not individually reviewed.
+- Compiler bug applicability was not established.
+- Exact model versions were not verified.
+- The earlier Markdown-fence discrepancy remains unresolved.
+- Absence of confirmed vulnerabilities does not prove security.
+- Small exploratory sample size.
+
+8. DATA PRESERVATION
+Original uploaded files were not modified during reanalysis.
+Previous Experiment 1 results were retained separately.

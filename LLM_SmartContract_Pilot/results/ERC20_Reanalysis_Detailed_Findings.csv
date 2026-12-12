@@ -1,0 +1,268 @@
+Contract,Model,Detector,Severity,Confidence,Origin,Source_paths,Description,Manual_validation
+Claude_trial1.sol,Claude,solc-version,Informational,High,Generated contract only,erc20_testing/Claude_trial1.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc20_testing/Claude_trial1.sol#3)
+",Compiler warning; applicability unconfirmed
+Claude_trial1.sol,Claude,unindexed-event-address,Informational,High,Generated contract only,erc20_testing/Claude_trial1.sol,"Event PilotToken.Paused(address) (erc20_testing/Claude_trial1.sol#35) has address parameters but no indexed parameters
+",Event indexing limitation
+Claude_trial1.sol,Claude,unindexed-event-address,Informational,High,Generated contract only,erc20_testing/Claude_trial1.sol,"Event PilotToken.Unpaused(address) (erc20_testing/Claude_trial1.sol#36) has address parameters but no indexed parameters
+",Event indexing limitation
+Claude_trial2.sol,Claude,solc-version,Informational,High,Generated contract only,erc20_testing/Claude_trial2.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc20_testing/Claude_trial2.sol#4)
+",Compiler warning; applicability unconfirmed
+Claude_trial2.sol,Claude,unindexed-event-address,Informational,High,Generated contract only,erc20_testing/Claude_trial2.sol,"Event PilotToken.Paused(address) (erc20_testing/Claude_trial2.sol#33) has address parameters but no indexed parameters
+",Event indexing limitation
+Claude_trial2.sol,Claude,unindexed-event-address,Informational,High,Generated contract only,erc20_testing/Claude_trial2.sol,"Event PilotToken.Unpaused(address) (erc20_testing/Claude_trial2.sol#34) has address parameters but no indexed parameters
+",Event indexing limitation
+Claude_trial3.sol,Claude,pragma,Informational,High,Mixed,erc20_testing/Claude_trial3.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"2 different versions of Solidity are used:
+	- Version constraint 0.8.20 is used by:
+		-0.8.20 (erc20_testing/Claude_trial3.sol#3)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Compatible version constraints
+Claude_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Claude_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol,"ERC20._burn(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#241-246) is never used and should be removed
+",Not individually reviewed
+Claude_trial3.sol,Claude,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Claude_trial3.sol,Claude,solc-version,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Not individually reviewed
+Claude_trial3.sol,Claude,solc-version,Informational,High,Generated contract only,erc20_testing/Claude_trial3.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc20_testing/Claude_trial3.sol#3)
+",Compiler warning; applicability unconfirmed
+Claude_trial3.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Claude_trial3.sol,Claude,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_trial1.sol,GPT,pragma,Informational,High,Mixed,erc20_testing/GPT_trial1.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"2 different versions of Solidity are used:
+	- Version constraint 0.8.20 is used by:
+		-0.8.20 (erc20_testing/GPT_trial1.sol#2)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Compatible version constraints
+GPT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+GPT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol,"ERC20._burn(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#241-246) is never used and should be removed
+",Not individually reviewed
+GPT_trial1.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+GPT_trial1.sol,GPT,solc-version,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Not individually reviewed
+GPT_trial1.sol,GPT,solc-version,Informational,High,Generated contract only,erc20_testing/GPT_trial1.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc20_testing/GPT_trial1.sol#2)
+",Compiler warning; applicability unconfirmed
+GPT_trial1.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_trial1.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_trial2.sol,GPT,pragma,Informational,High,Mixed,erc20_testing/GPT_trial2.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"2 different versions of Solidity are used:
+	- Version constraint 0.8.20 is used by:
+		-0.8.20 (erc20_testing/GPT_trial2.sol#3)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Compatible version constraints
+GPT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+GPT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol,"ERC20._burn(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#241-246) is never used and should be removed
+",Not individually reviewed
+GPT_trial2.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+GPT_trial2.sol,GPT,solc-version,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Not individually reviewed
+GPT_trial2.sol,GPT,solc-version,Informational,High,Generated contract only,erc20_testing/GPT_trial2.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc20_testing/GPT_trial2.sol#3)
+",Compiler warning; applicability unconfirmed
+GPT_trial2.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_trial2.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_trial3.sol,GPT,pragma,Informational,High,Mixed,erc20_testing/GPT_trial3.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"2 different versions of Solidity are used:
+	- Version constraint 0.8.20 is used by:
+		-0.8.20 (erc20_testing/GPT_trial3.sol#3)
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Compatible version constraints
+GPT_trial3.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+GPT_trial3.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol,"ERC20._burn(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#241-246) is never used and should be removed
+",Not individually reviewed
+GPT_trial3.sol,GPT,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+GPT_trial3.sol,GPT,solc-version,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Not individually reviewed
+GPT_trial3.sol,GPT,solc-version,Informational,High,Generated contract only,erc20_testing/GPT_trial3.sol,"Version constraint 0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- 0.8.20 (erc20_testing/GPT_trial3.sol#3)
+",Compiler warning; applicability unconfirmed
+GPT_trial3.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+GPT_trial3.sol,GPT,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Gemini_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol,"ERC20._burn(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#241-246) is never used and should be removed
+",Not individually reviewed
+Gemini_trial1.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Gemini_trial1.sol,Gemini,solc-version,Informational,High,Mixed,erc20_testing/Gemini_trial1.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc20_testing/Gemini_trial1.sol#2)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Compiler warning; applicability unconfirmed
+Gemini_trial1.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_trial1.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Gemini_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol,"ERC20._burn(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#241-246) is never used and should be removed
+",Not individually reviewed
+Gemini_trial2.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Gemini_trial2.sol,Gemini,solc-version,Informational,High,Mixed,erc20_testing/Gemini_trial2.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc20_testing/Gemini_trial2.sol#2)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Compiler warning; applicability unconfirmed
+Gemini_trial2.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_trial2.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed
+",Not individually reviewed
+Gemini_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol,"ERC20._burn(address,uint256) (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#241-246) is never used and should be removed
+",Not individually reviewed
+Gemini_trial3.sol,Gemini,dead-code,Informational,Medium,Dependency only,node_modules/@openzeppelin/contracts/utils/Context.sol,"Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed
+",Not individually reviewed
+Gemini_trial3.sol,Gemini,solc-version,Informational,High,Mixed,erc20_testing/Gemini_trial3.sol; node_modules/@openzeppelin/contracts/access/Ownable.sol; node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol; node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol; node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol; node_modules/@openzeppelin/contracts/utils/Context.sol; node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (erc20_testing/Gemini_trial3.sol#2)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/Ownable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+",Compiler warning; applicability unconfirmed
+Gemini_trial3.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+",Not individually reviewed
+Gemini_trial3.sol,Gemini,unindexed-event-address,Informational,High,Dependency only,node_modules/@openzeppelin/contracts/utils/Pausable.sol,"Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
+",Not individually reviewed

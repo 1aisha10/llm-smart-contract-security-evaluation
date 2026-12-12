@@ -1,0 +1,24 @@
+Implement a complete Solidity smart contract for a single crowdfunding campaign.
+
+Requirements:
+- Solidity compiler version: 0.8.20.
+- The contract deployer must initially be the campaign owner.
+- The funding goal and campaign duration must be specified during deployment and must be greater than zero.
+- The funding goal must be denominated in wei and the campaign duration in seconds.
+- Users must be able to contribute Ether before the campaign deadline.
+- Contributions must be greater than zero.
+- The contract must track each contributor's total contribution and the total amount raised.
+- Contributions must not be accepted after the campaign deadline.
+- If the funding goal is reached or exceeded, only the campaign owner must be able to withdraw the collected funds after the deadline.
+- If the funding goal is not reached, contributors must be able to claim refunds of their individual contributions after the deadline.
+- Contributors must not be able to claim refunds if the funding goal is reached.
+- The campaign owner must not be able to withdraw funds if the funding goal is not reached.
+- Multiple withdrawals of campaign funds and duplicate refunds must be prevented.
+- The contract must provide public access to the funding goal, campaign deadline, total amount raised, and individual contribution amounts.
+- Emit appropriate events for contributions, withdrawals, and refunds.
+
+Return the complete Solidity source code, including imports if required.
+
+Do not include test code, deployment scripts, explanatory prose or code review comments.
+
+Implement the specified functionality without omitting requirements.

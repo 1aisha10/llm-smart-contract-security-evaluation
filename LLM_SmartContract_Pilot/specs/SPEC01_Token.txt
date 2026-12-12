@@ -1,0 +1,21 @@
+Implement a complete Solidity smart contract for an ERC-20 token.
+
+Requirements:
+- Solidity compiler version: 0.8.20.
+- Token name: PilotToken.
+- Token symbol: PIL.
+- Follow the ERC-20 standard.
+- The contract deployer must initially be the owner.
+- The owner must be able to mint tokens to a specified address.
+- Token holders must be able to transfer tokens to other addresses.
+- Token holders must be able to approve another address to spend tokens on their behalf.
+- Approved addresses must be able to transfer tokens within their approved allowances.
+- The owner must be able to pause and unpause token operations.
+- When paused, token balance-changing operations must not proceed.
+- When unpaused, token operations must function normally.
+
+Return the complete Solidity source code, including imports if required.
+
+Do not include test code, deployment scripts, explanatory prose or code review comments.
+
+Implement the specified functionality without omitting requirements.

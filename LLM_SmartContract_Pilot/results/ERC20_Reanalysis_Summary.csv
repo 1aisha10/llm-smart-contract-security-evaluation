@@ -1,0 +1,10 @@
+Contract,Model,Analysis_successful,High,Medium,Low,Informational,Optimization,Total_findings,SHA256
+Claude_trial1.sol,Claude,True,0,0,0,3,0,3,aa01bfb44574159ffae540cf8c3c0ca1e251e09eda25861772269a8393eebb90
+Claude_trial2.sol,Claude,True,0,0,0,3,0,3,72194a266a3e2d0e3ad96629fe7e274bf963df2251ef0ca5e2e3f19e6bf0886e
+Claude_trial3.sol,Claude,True,0,0,0,8,0,8,42bcde81b6a88e13d738a58ba2083b6a4fc90b7fb1d6730461207521ea38e653
+GPT_trial1.sol,GPT,True,0,0,0,8,0,8,1d2b1beea045e5d68061f6df97411c94bdd400712eb57dc3f899d272e4ea386c
+GPT_trial2.sol,GPT,True,0,0,0,8,0,8,afa8858b11bacacb06c34df88257f92421ab5402d9c968e821dcecd66e272124
+GPT_trial3.sol,GPT,True,0,0,0,8,0,8,714557718c7c6dd66a8a19cdd4a65ac23090036bb9867b833715e21c0d38e593
+Gemini_trial1.sol,Gemini,True,0,0,0,6,0,6,3000a16f31e74d1265aba39c7edb58608c83aff84c71782c6566a13584cc38c2
+Gemini_trial2.sol,Gemini,True,0,0,0,6,0,6,5cdac71a2f1fa79c5951d01760e607a7a9d50e60620fe3f360d142c90b18b548
+Gemini_trial3.sol,Gemini,True,0,0,0,6,0,6,da9013c268945be916454bfb9f9ce560918011189f58aa5f0370352b1e974da7

@@ -1,0 +1,113 @@
+
+EXPERIMENT 2: ERC-721 NFT SECURITY EVALUATION
+============================================
+
+1. EXPERIMENTAL ENVIRONMENT
+Solidity: 0.8.20
+Slither: 0.11.6
+OpenZeppelin: 5.0.2
+Environment: Remix IDE and Google Colab
+
+2. COMPILATION AND STATIC ANALYSIS
+Generated contracts: 9
+Remix compilation success (reported): 9/9
+Controlled Colab compilation success: 8/9
+Successful Slither analyses: 8/9
+Unique file contents: 8/9
+
+GPT Trial 3 failed controlled compilation due to
+incorrect function overrides under OpenZeppelin 5.0.2.
+
+GPT Trials 1 and 2 had identical SHA-256 hashes.
+All nine restored file hashes matched the earlier records.
+
+3. STATIC ANALYSIS RESULTS
+Total findings: 198
+High: 8
+Medium: 64
+Low: 12
+Informational: 114
+Optimization: 0
+
+Findings by model:
+GPT: 48 (2 analyzed contracts)
+Claude: 78 (3 analyzed contracts)
+Gemini: 72 (3 analyzed contracts)
+
+4. SOURCE ATTRIBUTION
+Dependency only: 175
+Mixed: 20
+Generated contract only: 3
+
+5. MANUAL VALIDATION
+Reviewed finding occurrences: 95
+
+High-severity findings:
+8 incorrect-exp findings classified as false positives.
+The XOR operation in OpenZeppelin Math.mulDiv()
+is intentional.
+
+Medium-severity findings:
+64 divide-before-multiply findings classified as
+false positives for the reported precision-loss concern.
+The mathematical divisions are intentional and exact.
+
+Low-severity findings:
+6 reentrancy-benign findings.
+6 reentrancy-events findings.
+The reported callback patterns exist, but their
+exploitability and harmful impact remain unconfirmed.
+
+Informational findings:
+3 compatible pragma constraint findings.
+8 compiler-version warnings involving generated code.
+
+Dependency-only informational findings not
+individually reviewed: 103.
+
+Confirmed exploitable vulnerabilities: 0
+within the completed manual review.
+
+6. FUNCTIONAL OBSERVATIONS
+- Eight compilable contracts appear to satisfy the
+  inspected functional requirements.
+- All eight assign initial ownership to the deployer.
+- All eight implement owner-only minting and pause controls.
+- All eight appear to block minting and transfers while paused.
+- Six contracts use _safeMint followed by _setTokenURI.
+- Claude Trials 2 and 3 use _mint without receiver callbacks.
+- This avoids the reported callback pattern but introduces
+  a potential NFT recoverability concern.
+- All three Gemini contracts explicitly track used token IDs.
+- GPT and Claude rely on inherited token uniqueness checks
+  and do not expose a burn function.
+- GPT Trial 3 is not functionally evaluable under the
+  controlled compilation environment.
+
+7. RESEARCH OBSERVATIONS
+- Successful compilation does not establish security.
+- Raw detector counts can be influenced by dependencies.
+- All 72 High and Medium findings referenced dependency code.
+- These 72 findings were classified as false positives
+  through manual inspection of nine distinct flagged patterns.
+- Fewer detector findings do not necessarily indicate
+  a safer implementation.
+- Identical prompts can produce identical or different code.
+
+8. LIMITATIONS
+- The Remix and Colab compilation discrepancy is unresolved.
+- Runtime testing was not performed.
+- Baseline comparison remains pending.
+- 103 dependency-only informational findings were not
+  individually reviewed.
+- Reentrancy impact remains unconfirmed.
+- Specific compiler bug applicability was not established.
+- Exact model versions were not verified.
+- Small exploratory sample size.
+- Absence of confirmed vulnerabilities does not prove security.
+
+9. DATA PRESERVATION
+Original Solidity files were preserved unchanged.
+Raw Slither reports and structured CSV results were saved.
+The failed contract was retained in the experimental dataset.
+Unavailable analysis results were recorded as N/A, not zero.

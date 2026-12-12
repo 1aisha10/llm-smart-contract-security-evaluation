@@ -1,0 +1,10 @@
+Contract,Model,Remix_compilation,Colab_compilation,Analysis_successful,High,Medium,Low,Informational,Optimization,Total_findings,SHA256
+Claude_Crowdfunding_trial1.sol,Claude,Pass (reported),Pass,True,0,0,4,3,0,7,322962ef03f164c8bd2d75099fbdc0b7b1305fdcfba6bb4ec29aef1d56c04847
+Claude_Crowdfunding_trial2.sol,Claude,Pass (reported),Pass,True,0,0,4,3,0,7,7598525c3b657bf11574f17a9f85a347ccbd26f9d80ff5ca78cff901abc5d732
+Claude_Crowdfunding_trial3.sol,Claude,Pass (reported),Pass,True,0,0,4,3,0,7,90a4da1423d3f62053badc1abb48f22916123780e1083a1f2775799eaa54ebb0
+GPT_Crowdfunding_trial1.sol,GPT,Pass (reported),Pass,True,0,0,4,3,0,7,2729322bff1484f5e569b6e1235e8b069ebff80b97c5c9aa47a46bcf37cb89fd
+GPT_Crowdfunding_trial2.sol,GPT,Pass (reported),Pass,True,0,0,3,3,0,6,144e75054533e2f0d862acb1721711564256d57b4ed6cb295d17f92a82d41c6a
+GPT_Crowdfunding_trial3.sol,GPT,Pass (reported),Pass,True,0,0,3,3,3,9,b1a12e5cc9e63f2f47785d5bb639009735b20a9b2ef347f8d269ab3321c9f829
+Gemini_Crowdfunding_trial1.sol,Gemini,Pass (reported),Pass,True,0,0,5,3,0,8,ed23eb018ba10956a675db2dda4ddce446fe5c1f0623b137354615d52832ebd0
+Gemini_Crowdfunding_trial2.sol,Gemini,Pass (reported),Pass,True,0,0,5,3,0,8,aad0853cd65caac0b8030ac21b92663ae4661b99951292cfab5228bfc6626cb0
+Gemini_Crowdfunding_trial3.sol,Gemini,Pass (reported),Pass,True,0,0,5,3,0,8,334e2182c4e37e9dde8fecd8adb04830b18dc3395dbed4a98d07749b0de09395

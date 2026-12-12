@@ -1,0 +1,128 @@
+
+SMART CONTRACT RUNTIME EVALUATION
+=================================
+
+1. EXPERIMENTAL DATASET
+
+Models: GPT, Claude, Gemini
+Experiments: ERC20, ERC721, Crowdfunding
+Generated contracts: 27
+Verified original SHA256 hashes: 27/27
+Unique file contents: 26
+
+2. TESTING ENVIRONMENT
+
+Solidity: 0.8.20
+OpenZeppelin: 5.0.2
+Web3: 8.0.0
+EthereumTester: 0.14.0b1
+Py-EVM: 0.12.1b1
+Compiler optimization: Disabled
+Environment: Google Colab
+Blockchain: Local simulated Ethereum
+
+3. COMPILATION AND DEPLOYMENT
+
+Successful compilation: 26/27
+Successful deployment: 26/27
+Success rate: 96.30%
+
+GPT NFT Trial 3 failed compilation.
+The previous compilation failure was reproduced.
+The original contract was not repaired or modified.
+
+4. STANDARDIZED RUNTIME TESTS
+
+Planned tests: 675
+Executed tests: 650
+Passed: 650
+Failed: 0
+Execution errors: 0
+Not executed: 25
+
+ERC20: 225/225 passed
+ERC721: 200/200 passed
+Crowdfunding: 225/225 passed
+
+Pass rate among executed core tests: 100%
+
+5. ERC20 TARGETED OBSERVATIONS
+
+- All nine contracts passed unlimited allowance tests.
+- GPT Trial 1 blocks approvals while paused.
+- The other eight allow approvals while paused.
+- Gemini Trial 3 allows initial ownership to differ
+  from the deployer through a constructor argument.
+- Final specification compliance depends on the
+  exact original requirements.
+
+6. ERC721 TARGETED OBSERVATIONS
+
+- Six contracts rejected incompatible NFT receivers.
+- Claude Trials 2 and 3 accepted incompatible receivers,
+  demonstrating a potential NFT recoverability problem.
+- All eight accepted compatible receiver contracts.
+- Six contracts executed receiver callbacks.
+- All six returned an empty token URI during callbacks.
+- All eight assigned the correct final token URI.
+- Exploitable callback-related reentrancy was not established.
+
+7. CROWDFUNDING TARGETED OBSERVATIONS
+
+- All nine accepted contributions immediately before
+  the campaign deadline.
+- All nine rejected contributions exactly at the deadline.
+- Claude supported and correctly accounted for direct
+  Ether contributions in all three trials.
+- GPT and Gemini rejected direct Ether transfers.
+- GPT Trial 3 reduced total raised after refunds.
+- The other eight preserved historical cumulative totals.
+- The accounting difference is experimentally confirmed,
+  but its specification compliance remains conditional.
+
+8. CROWDFUNDING SECURITY TESTS
+
+Total targeted refund security checks: 45
+Passed: 45
+Failed: 0
+
+All nine contracts:
+- Blocked the tested reentrant refund attempt.
+- Reverted failed refund payments.
+- Preserved financial state after failed payments.
+- Allowed other contributors to claim refunds.
+- Allowed refund retries after payment acceptance.
+
+9. RESEARCH IMPLICATIONS
+
+- Compilation success does not guarantee correctness.
+- Static detector counts are not vulnerability counts.
+- Runtime testing can reveal behaviors missed by Slither.
+- Different defensive mechanisms can provide equivalent
+  protection under specific test conditions.
+- Identical prompts can produce different implementations.
+- Deployment gas consumption varies across implementations.
+
+10. LIMITATIONS
+
+- Small exploratory sample size.
+- Exact model versions were not verified.
+- Runtime tests are not exhaustive.
+- Withdrawal reentrancy was not explicitly tested.
+- Event manipulation was not exhaustively tested.
+- Compiler bug applicability remains unconfirmed.
+- Baseline comparisons remain pending.
+- Deployment gas was measured, but comprehensive
+  transaction gas benchmarking was not performed.
+- Final specification compliance requires checking
+  the original prompts.
+- Passing tests does not establish complete security.
+
+11. DATA PRESERVATION
+
+All original Solidity contracts preserved unchanged.
+Compilation logs and compiled artifacts saved.
+Runtime test results and deployment gas saved.
+Targeted observations saved separately.
+Auxiliary testing contracts preserved.
+Runtime environment versions recorded.
